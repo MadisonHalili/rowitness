@@ -1,0 +1,9 @@
+id,value
+safe-1,hello
+safe-2,world
+broken,first
+safe-3,"a multiline
+value, still one record"
+safe-4,example
+broken,second
+safe-5,goodbye
