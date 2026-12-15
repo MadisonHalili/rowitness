@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 from .core import CSVSource, Runner, DataError, BudgetExceeded, minimize, sha
 
 
@@ -99,6 +100,6 @@ def main(argv=None):
     except KeyboardInterrupt:
         print('rowitness: interrupted', file=sys.stderr)
         return 130
-    except (DataError, BudgetExceeded, OSError, ValueError) as exc:
+    except (DataError, BudgetExceeded, OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'rowitness: {str(exc) or "run budget exhausted"}', file=sys.stderr)
         return 2
