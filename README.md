@@ -2,7 +2,7 @@
 
 Shrink a CSV bug report to the rows that still reproduce it, without rewriting surviving records.
 
-**Status: 0.1.0 release candidate.** All 32 tests pass locally on Linux Python 3.11 and Windows Python 3.12/3.13. The Windows reduce-and-verify demo also passes. Independent real-world adoption is not established.
+**Status: 0.1.0rc1 prerelease.** The 35-test baseline passed all eight Ubuntu/Windows Python 3.10-3.13 CI jobs. Release hardening adds seeded fidelity tests and clean wheel/sdist installation checks. Independent real-world adoption is not established.
 
 ## Why
 
@@ -27,6 +27,12 @@ python -m rowitness verify reduced.csv --manifest manifest.json --expect-exit 42
 ```
 
 Optional install into your own environment: `python -m pip install .`. This installs the `rowitness` command. Offline use without installation needs only Python.
+
+## Packaged prerelease
+
+GitHub prereleases provide a wheel, a complete source archive and SHA256SUMS. Download a wheel from the repository's Releases page, verify its SHA256 against the release checksum file, and install with `python -m pip install ./rowitness-0.1.0rc1-py3-none-any.whl`. Rowitness is not yet published to PyPI.
+
+Source archives include tests and examples. Release checks install both formats in fresh environments outside the checkout and exercise tests plus both included failure predicates. See `docs/release-notes.md` for scope and limitations.
 
 ## Contract
 
@@ -57,13 +63,13 @@ Timeout cleanup kills the POSIX process group; Windows attempts `taskkill /T /F`
 python -m unittest discover -s tests -v
 ```
 
-A GitHub Actions workflow targets Python 3.10-3.13 on Ubuntu and Windows. A configured workflow is not evidence those remote jobs passed; inspect actual runs after publication.
+GitHub Actions tests Python 3.10-3.14 on Ubuntu and Windows. Additional distribution jobs install and test both wheel and source archive outside the checkout. See the Actions tab for actual results.
 
 ## Roadmap
 
-1. Validate Windows behavior and real user reproducers before a stable release.
+1. Validate real user reproducers before a stable release; baseline Windows/Ubuntu CI passes.
 2. Strong Windows process-tree containment and output/disk limits.
 3. Larger-field support and clearer error classifications.
 4. Only then consider columns, cells, or additional file formats.
 
-MIT license proposed; see LICENSE. Maintained under MadisonHalili once publication is approved. This repository makes no claims of existing adoption or eligibility for maintainer grants.
+MIT licensed; see LICENSE. Maintained under MadisonHalili. This repository makes no claims of existing adoption or eligibility for maintainer grants.

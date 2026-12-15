@@ -1,0 +1,42 @@
+name: release-candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python tools/check_dist.py
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python tools/check_dist.py
+      - name: Publish tested prerelease artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python -c 'from rowitness import __version__; print(__version__)')
+          case "$VERSION" in *rc*) ;; *) echo "This workflow only publishes release candidates"; exit 1;; esac
+          gh release create "v$VERSION" dist/*.whl dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --title "Rowitness $VERSION" --prerelease --notes-file docs/release-notes.md

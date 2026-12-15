@@ -10,6 +10,7 @@ import signal
 import subprocess
 import tempfile
 import time
+from . import __version__
 
 
 def sha(data: bytes) -> str:
@@ -205,7 +206,7 @@ def minimize(source, runner, verify_repeats=3):
     result = source.materialize(kept)
     if not runner.check(result, repeats=verify_repeats, fresh=True, phase='final'):
         raise DataError('final verification failed; predicate may be flaky')
-    return result, dict(schema_version=1, tool='rowitness', tool_version='0.1.0',
+    return result, dict(schema_version=1, tool='rowitness', tool_version=__version__,
         source_sha256=sha(source.raw), output_sha256=sha(result),
         source_bytes=len(source.raw), output_bytes=len(result),
         source_data_rows=len(source.rows), output_data_rows=len(kept),

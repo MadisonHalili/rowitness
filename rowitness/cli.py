@@ -5,12 +5,13 @@ import os
 from pathlib import Path
 import sys
 import subprocess
+from . import __version__
 from .core import CSVSource, Runner, DataError, BudgetExceeded, minimize, sha
 
 
 def parser():
     p = argparse.ArgumentParser(prog='rowitness', description='Shrink CSV reproducers without rewriting kept rows.')
-    p.add_argument('--version', action='version', version='rowitness 0.1.0')
+    p.add_argument('--version', action='version', version=f'rowitness {__version__}')
     subs = p.add_subparsers(dest='action', required=True)
     for action in ('reduce', 'verify'):
         s = subs.add_parser(action)
